@@ -2,7 +2,7 @@
 
 This project aims to enhance Vortex’s modding capabilities by implementing an API/Modding resource which mod authors can use to inject their C# code and assets into game assemblies. This is particularly useful when modding Unity3D games which do not provide their own Mods Loader/Management system.
 
-Implemented in C#, The patcher includes/deploys Andreas Pardeike’s [Harmony](https://github.com/pardeike/Harmony/wiki) library to allow mod authors to write prefix/postfix/transpiler methods to easily modify a game’s functionality. Reflection/Cecil can obviously be used directly if needed. 
+Implemented in C#, the patcher includes/deploys Andreas Pardeike’s [Harmony](https://github.com/pardeike/Harmony/wiki) library to allow mod authors to write prefix/postfix/transpiler methods to easily modify a game’s functionality. Reflection/Cecil can obviously be used directly if needed. 
 
 All mods must be written in C# and distributed as Dynamic Link Libraries (DLL), accompanied with a **mandatory** manifest.json file, and an optional settings.json (persistent settings state storage)
 
