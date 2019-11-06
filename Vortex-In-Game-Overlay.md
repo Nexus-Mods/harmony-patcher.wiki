@@ -5,3 +5,5 @@ Upon positive identification of a Unity Engine game, the patcher executable will
 Exposed mods are able to subscribe to several predefined MonoBehaviour hooks such as
 
 Update, FixedUpdate, LateUpdate, and most importantly under the current context, the OnGUI hook which will invoke the selected mod’s subscribed function whenever the Overlay re-renders. This is useful when the mod author wishes to provide the users with the ability to change mod settings/options inside the game, or provide a button which adds 1000XP whenever it’s pressed. It’s important to note that any UI elements inserted inside the OnGUI hook must use Unity’s Immediate Mode GUI ([IMGUI](https://docs.unity3d.com/Manual/GUIScriptingGuide.html))
+
+To bring up the overlay inside the game, simply press down the Ctrl + F12 key combination.
