@@ -60,7 +60,7 @@ Finally, we write up the OnGUI function which we assigned as a subscriber to the
 
 Please note that the VortexUI class exposes several IMGUI style definitions which mods can use to style their controls to match VIGO’s theme. Obviously this is not required but does look better than the default Unity UI elements.
 
-<img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1573044224-1494014501.png" height="70%" width="70%">
+<img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1573044224-1494014501.png" height="90%" width="90%">
 
 For the full code please have a look at [https://github.com/IDCs/mod-cheatinggoose](https://github.com/IDCs/mod-cheatinggoose)
 
