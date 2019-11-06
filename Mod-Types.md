@@ -27,5 +27,3 @@ It’s important to understand that aside from the patch method calls - which ar
 [Harmony lib](https://github.com/pardeike/Harmony) patches are designed to keep the original method intact and allows for multiple patches to co-exist without conflicting with each other while making mod removal as easy as deleting the mod’s folder. That’s all fine and dandy unless your mod is customizable, in which case you need to be able to save the mod’s state/user’s customized options, so he’s not forced to make the same changes each time he runs the game.
 
 For this purpose, the mod loader provides an option to serialize/deserialize mod settings into json or xml documents using generic pre-defined settings classes. It is the mod author’s responsibility to load/manage/save these settings throughout his mod to ensure that it functions correctly.
-
-Read more about settings serialization/deserialization here{TODO: Settings tutorial link here}
