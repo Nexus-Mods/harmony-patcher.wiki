@@ -52,7 +52,7 @@ Example mods:
 
 Manifest files will be parsed and any valid mod entries will be invoked/injected at game runtime as soon as the injected patch method is called.
 
-A number of hooks/delegates are pre-defined for mod authors to subscribe to inside their mod assembly. The mod loader will invoke these when they’re provided, more on this functionality hereTODO:ADD LINK TO GUI SECTION.
+A number of hooks/delegates are pre-defined for mod authors to subscribe to inside their mod assembly. The mod loader will invoke these when they’re provided.
 
 The Vortex In-Game Overlay (VIGO) is currently a Unity3D exclusive feature and aims to provide users with a convenient way to change mod settings from inside the game. When a Unity3D assembly is identified, the VortexUI library is deployed and its patch method call instruction is injected alongside the regular Vortex patch. The UI can be accessed in-game with the default key combination (CTRL+F12)
 
