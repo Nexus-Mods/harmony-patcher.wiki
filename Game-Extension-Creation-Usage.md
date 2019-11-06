@@ -11,7 +11,7 @@ The runPatcher function expects 4 arguments:
 *   The entry point; the patcher function call will be injected right at the start of the provided method. (Must respect the ‘Namespace.Classname::Method’ format)
 *   Boolean which tells the patcher whether we want to remove or inject the patcher.
 
-<img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1573043886-1866336679.png" height="50%" width="50%">
+<img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1573043886-1866336679.png" height="70%" width="70%">
 
 In the case of “Untitled Goose Game” (UGG) we call the runPatcher function during our extension’s setup step which will attempt to patch the game assembly every time UGG game mode is activated inside Vortex; this is fine as the patcher will identify whether the game has already been patched and will not re-inject if the patch is present.
 
