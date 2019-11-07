@@ -10,7 +10,7 @@ This project is currently windows-only but could be enhanced in the future to ca
 
 ### Requirements
 
-Although the Harmony library is a great tool which will simplify the modding process considerably, the mod author is expected to be knowledgeable from a software engineering perspective and will be required to write C# code and possibly some javascript if the writing a new game extension for Vortex is required.
+Although the Harmony library is a great tool which will simplify the modding process considerably, the mod author is expected to be knowledgeable from a software engineering perspective and will be required to write C# code and possibly some javascript if the writing a new game extension or the modification of an existing one is required.
 
 * Advanced knowledge of C# is a **must**
 * At least _some_ knowledge of the game’s engine is extremely helpful when gauging the amount of work required, or whether what you’re trying to achieve is even feasible
