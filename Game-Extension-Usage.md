@@ -2,7 +2,7 @@ Vortex extensions can import/require the “harmony-patcher” module as you do 
 
 <img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1573043804-1943318508.png" height="50%" width="50%">
 
-Image above showcases how to require the runPatcher function; please note we’re also defining a set of constants which we expect to use with the patcher, in this case we’re modding the “Untitled Goose Game”.
+The image above shows how to add the runPatcher function to your game extension. Please note we’re also defining a set of constants which we expect to use with the patcher, in this case we’re modding the “Untitled Goose Game”.
 
 The runPatcher function expects 4 arguments:
 
