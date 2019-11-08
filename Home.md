@@ -16,12 +16,10 @@ Although the Harmony library is a great tool which will simplify the modding pro
 * At least _some_ knowledge of the game’s engine is extremely helpful when gauging the amount of work required, or whether what you’re trying to achieve is even feasible
 * Some JavaScript experience may be required to write/modify a Vortex game extension to use the harmony-patcher module
 
-### So you want to make a mod
-
 It’s important we state the extent of the patcher’s capabilities from the start. Patching games with Harmony relies mostly on the game itself and/or the game engine that it has been developed with, as both may have anti-tampering systems which aim to block users/modders from accessing and modifying the compiled code and/or adding/replacing game assets.
 
 In the case of Unity3D games Harmony will allow mod authors to:
-* Modify variable values using Harmony’s prefix/postfix patches or even replace entire methods using a transpiler patch (CIL knowledge required)
+* Modify variable values using Harmony’s prefix/postfix patches or even replace entire methods using a transpiler patch ([CIL](https://en.wikipedia.org/wiki/Common_Intermediate_Language) knowledge required)
 * Replace/add new assets (3D Models/Textures/Audio/etc) to a given game as long as the mod author packages the assets correctly using Unity’s Asset Bundle serializer/deserializer functionality
 * Create new MonoBehaviour derived scripts and attach them to instantiated GameObjects as long as said scripts have been compiled as part of the mod’s assembly and added as components to said GameObjects through one of the mod's patch methods.
 
