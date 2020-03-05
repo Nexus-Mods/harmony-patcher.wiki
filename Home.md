@@ -31,12 +31,12 @@ The project consists of four modules:
 * The mod loader (DLL assembly) which is responsible for identifying and injecting mod content into the targeted game.
 * In-Game UI (currently only applicable to Unity3D games) which can be used to give mod users the ability to change how mods function whilst still inside the game.
 
-Workflow-wise, the extension creator defines the game extension, a game assembly, as well as an appropriate entry point. That entry point should be a class following the [singleton design pattern](https://en.wikipedia.org/wiki/Singleton_pattern) and - preferably - the singleton object should be present throughout the game's life cycle. The game extension should implement both patch injection and removal use cases, the correct way to do this can sometimes be game specific reason why the “harmony-patcher” module does not add these functionalities by default.
+Workflow-wise, the extension creator defines the game extension, a game assembly, as well as an appropriate entry point. That entry point should be a class following the [singleton design pattern](https://en.wikipedia.org/wiki/Singleton_pattern) and - preferably - the singleton object should be present throughout the game's life cycle. The game extension should implement both patch injection and removal use cases, either manually for more complex use cases, or automatically using the "harmonypatchermod" mod type which is designed to add/remove the patch upon deployment/purge events. Please note that the automatic patching should only be used in simple use cases where a single assembly needs to be patched [More information on the "harmonypatchermod" mod type](https://github.com/Nexus-Mods/harmony-patcher/wiki/Game-Extension-Usage)
 
-Once the patcher function has been injected inside the game assembly, Vortex can be used to deploy/remove mods as usual, at the time of writing this document, the mods path is hardcoded to generate alongside the patched game assembly; e.g. when patching “Untitled Goose Game” the patch method call is injected inside the “../Untitled_data/managed/Assembly-CSharp.dll” assembly; and therefore the mods folder is expected to be “../Untitled_data/managed/VortexMods/”
+Once the patcher function has been injected inside the game assembly, Vortex can be used to deploy/remove mods as usual, previously, the mods path was hard-coded to generate alongside the patched game assembly; e.g. when patching “Untitled Goose Game” the patch method call is injected inside the “../Untitled_data/managed/Assembly-CSharp.dll” assembly; and therefore the mods folder used to be generated inside “../Untitled_data/managed/VortexMods/”. As of Vortex 1.2.0, the mods path is customizable by the game extension.
 
-The mods are loaded and executed at runtime by the game itself at the entry-point defined by the game extension author. The patch function will query the expected mods path “../VortexMods/” and assemble a list of existing DLL files and map them against any matched manifest files; It’s important to include a manifest file for each mod assembly so that the mod loader can identify the mod’s type. Please ensure to respect the following directory structure pattern when creating mods for Vortex’s harmony patcher: 
-The mod needs to have its own folder “../VortexMods/ModName/”, inside this folder a DLL and manifest file must be included.
+The mods are loaded and executed at runtime by the game itself at the entry-point defined by the game extension author. The patch function will query the expected mods path and assemble a list of existing DLL files and map them against any matched manifest files; It’s important to include a manifest file for each mod assembly so that the mod loader can identify the mod’s type. Please ensure to respect the following directory structure pattern when creating mods for Vortex’s harmony patcher: 
+The mod needs to have its own folder, e.g. “../VortexMods/ModName/”, inside this folder a DLL and manifest file must be included.
 e.g.
 ```
 “../VortexMods/ModName/”
@@ -49,14 +49,16 @@ Example mods:
 * https://github.com/IDCs/mod-cheatinggoose
 * https://github.com/IDCs/mod-psychedelic-goose
 
-Manifest files will be parsed and any valid mod entries will be invoked/injected at game runtime as soon as the injected patch method is called.
+Manifest files will be parsed and any valid mod entries will be invoked/injected at game run-time as soon as the injected patch method is called.
 
-A number of hooks/delegates are pre-defined for mod authors to subscribe to inside their mod assembly. The mod loader will invoke these when they’re provided.
+As of Vortex 1.2.0, it is possible to create a "load_order.txt" file which can be used to dictate the order in which the Vortex mod loader executes mod patches. This is useful if a mod is written as an extension of another mod and therefore relies on that mod executing its patch first. Please keep in mind that EVERY mod patch will still be executed! Attempting to override mod X with mod Y is unnecessary in most cases, and may produce unexpected results.
+
+A number of Unity3D hooks/delegates are pre-defined for mod authors to subscribe to inside their mod assembly (OnUpdate, OnStart, etc). The mod loader will invoke these when they’re provided.
 
 The Vortex In-Game Overlay (VIGO) is currently a Unity3D exclusive feature and aims to provide users with a convenient way to change mod settings from inside the game. When a Unity3D assembly is identified, the VortexUI library is deployed and its patch method call instruction is injected alongside the regular Vortex patch. The UI can be accessed in-game with the default key combination (CTRL+F12)
 
 ### Planned Improvements
 * Unity AssetBundle packager tool - will streamline the asset creation process for mod authors.
-* Drag and drop mod load ordering functionality for all game extensions which are using the Harmony Patcher from inside Vortex itself.
+* ~~Drag and drop mod load ordering functionality~~ Fully implemented as of Vortex 1.2.0
 * Vortex In-Game Overlay improvements for Unity3D games.
 * Improve/Enhance mod type support to include most if not all existing Unity specific modding patterns.
