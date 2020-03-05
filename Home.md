@@ -51,7 +51,7 @@ Example mods:
 
 Manifest files will be parsed and any valid mod entries will be invoked/injected at game run-time as soon as the injected patch method is called.
 
-As of Vortex 1.2.0, it is possible to create a "load_order.txt" file which can be used to dictate the order in which the Vortex mod loader executes mod patches. This is useful if a mod is written as an extension of another mod and therefore relies on that mod executing its patch first. Please keep in mind that EVERY mod patch will still be executed! Attempting to override mod X with mod Y is unnecessary in most cases, and may produce unexpected results.
+As of Vortex 1.2.0, it is possible to create a "load_order.txt" file which can be used to dictate the order in which the Vortex mod loader executes mod patches. This is useful if a mod is written as an extension of another mod and therefore relies on that mod executing its patch first. Please keep in mind that EVERY mod patch will still be executed! Due to this fact, attempting to override mod X with mod Y may produce unexpected results. [More on the Load Order Page](https://github.com/Nexus-Mods/harmony-patcher/wiki/Load-Order-Page)
 
 A number of Unity3D hooks/delegates are pre-defined for mod authors to subscribe to inside their mod assembly (OnUpdate, OnStart, etc). The mod loader will invoke these when they’re provided.
 
