@@ -59,6 +59,6 @@ The Vortex In-Game Overlay (VIGO) is currently a Unity3D exclusive feature and a
 
 ### Planned Improvements
 * Unity AssetBundle packager tool - will streamline the asset creation process for mod authors.
-* ~~Drag and drop mod load ordering functionality~~ Fully implemented as of Vortex 1.2.0
+* ~~Drag and drop mod load ordering functionality~~ (implemented as of Vortex 1.2.0)
 * Vortex In-Game Overlay improvements for Unity3D games.
 * Improve/Enhance mod type support to include most if not all existing Unity specific modding patterns.
