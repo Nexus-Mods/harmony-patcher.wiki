@@ -8,6 +8,7 @@ Vortex extensions can import/require the “harmony-patcher” module as you do 
 * “raiseConsentNotification” a pre-defined, optional notification which can be used to inform users that their game needs to be patched, and give them a chance to cancel the patching mechanism. (Cannot be used with the "harmonypatchmod" modtype, more on that below)
 
 The image below shows how to add the runPatcher function to your game extension. Please note we’re also defining a set of constants which we expect to use with the patcher, in this case we’re modding the “Untitled Goose Game”.
+
 <img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1573043804-1943318508.png" height="35%" width="35%">
 
 ### runPatcher(...)
