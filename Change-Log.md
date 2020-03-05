@@ -1,5 +1,3 @@
-# Change log
-
 ### Vortex 1.2.0 - Harmony-Patcher 0.2.1
 **Bugfixes**
 * Unhandled exceptions when attempting to restore backups
