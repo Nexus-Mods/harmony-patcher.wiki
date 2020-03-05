@@ -16,13 +16,13 @@ The runPatcher function expects up to 8 arguments:
 
 <img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583412415-934360096.png" height="30%" width="30%">
 
-
 *   The extension’s folder (extensionPath: string)
 *   Path to the game assembly’s file (dataPath: string)
 *   The entry point; the patcher function call will be injected right at the start of the provided method. (Must respect the ‘Namespace.Classname::Method’ format) (entryPoint: string)
 *   Boolean which tells the patcher executable whether we want to remove or inject the patch functions (remove: boolean)
     
 **All below arguments are optional and only available when using Vortex 1.2.0 and above**
+
 *   (Optional) The mods path; when omitted the mods folder will be generated alongside the game's assembly "VortexMods" by default. Alternatively game extensions can define a custom mods path as long as it is within the game's root folder e.g. "../UntitledGoose/Mods". (modsPath: string)
 *   (Optional) Vortex's extension context object - used to raise error notifications within Vortex's UI. These will be logged inside vortex.log when the API object is omitted. (context: IExtensionContext)
 *   (Optional) Vortex's In-Game Overlay component (VIGO) will deploy by default unless the game extension opts out (injectVIGO: boolean)
@@ -54,12 +54,20 @@ The function expects up to 7 arguments:
 * The path to the game's default gameart/logo.
 * (optional) The preSort functor allows game extensions to intervene right before the load order table applies its sort functionality and displays the mods to the user. It can be used to add/modify/remove mod display entries from the table, this is helpful if for example a certain mod entry must always be locked to a certain table position due to a game specific reason.
 * (optional) The filter functor allows the game extension to filter out unwanted mod entries entirely - for example we do not want to include mod entries of a certain mod type (harmonypatchermod mod type is ignored by default)
-* (optional) The callback functor is called whenever a change has been made to the load order itself - it allows game extensions to react to the change immediately. This is useful when the game extension needs to run game specific logic such as writing the new load order to a file. Please note: Currently the load_order.txt file (used by the Vortex mod loader) will be written to automatically upon any load order change; there's is no need to do this yourself.
-
+* (optional) The callback functor is called whenever a change has been made to the load order itself - it allows game extensions to react to the change immediately. This is useful when the game extension needs to run game specific logic such as writing the new load order to a file. Please note: Currently the load_order.txt file (used by the Vortex mod loader) will be written to automatically upon any load order change - there's is no need to do this yourself.
 
 <img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583417372-511528472.png" height="60%" width="60%">
 
 ### raiseConsentNotification(...)
 <img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583412813-1514861286.png" height="30%" width="30%">
 
-### harmonypatchermod Mod Type
+### Automated patch application and removal using the harmonypatchermod Mod Type (Vortex 1.2.0 and above)
+The purpose of the harmonypatchermod mod type is to simplify the application and removal of Vortex's patch functions to/from game assemblies. Instead of calling the runPatcher function manually in different locations throughout the extension, the game extension writer is able to define his interest in doing all patching activities automatically, when calling the game registration method as seen in the below snippet.
+
+<img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583421927-479183548.png" height="30%" width="30%">
+
+This is done by creating a "harmonyPatchDetails" object inside the game's "details" structure and providing it with the dataPath (path to game assembly), entry point, mods path and finally specifying whether VIGO is required.
+
+This will create a new "Vortex Harmony Mod" which will contain a patched copy of the original game assembly, alongside any other assemblies which are required by the patch inside Vortex's staging folder. This ensures that the user has full control of the patch's status as he is able to enable/disable this as he does with any mod. Additionally, this provides a cleaner way of deploying and removing the patch as this is done whenever the user deploys or purges.
+
+<img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583420214-608758356.png" height="60%" width="60%">
