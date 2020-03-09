@@ -1,5 +1,3 @@
--PAGE STILL UNDER "CONSTRUCTION"-
-
 Vortex extensions can import/require the “harmony-patcher” module as you do with any other JS module. The module currently exports several functions:
 * “runPatcher” which is used to start up the patcher executable and patch the targeted game assembly
 
@@ -76,13 +74,11 @@ The usage example below will ensure that the consent dialog appears before we ev
 
 The reversal text depends on patch method.
 
-### Automated patch application and removal using the harmonypatchermod Mod Type (Vortex 1.2.0 and above)
-The purpose of the harmonypatchermod mod type is to simplify the application and removal of Vortex's patch functions to/from game assemblies. Instead of calling the runPatcher function manually in different locations throughout the extension, the game extension writer is able to define his interest in doing all patching activities automatically, when calling the game registration method as seen in the below snippet.
+### Automated patch application and removal (Vortex 1.2.0 and above)
+A new patching mechanism has been added for Vortex 1.2.0 and above which will provide a simpler patching methodology. To use this method, a "harmonyPatchDetails" object needs to be defined when registering the game extension, providing the dataPath (path to game assembly), entry point, mods path and finally specifying whether VIGO is required. 
 
 <img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583421927-479183548.png" height="30%" width="30%">
 
-This is done by creating a "harmonyPatchDetails" object inside the game's "details" structure and providing it with the dataPath (path to game assembly), entry point, mods path and finally specifying whether VIGO is required.
-
-This will create a new "Vortex Harmony Mod" which will contain a patched copy of the original game assembly, alongside any other assemblies which are required by the patch inside Vortex's staging folder. This ensures that the user has full control of the patch's status as he is able to enable/disable this as he does with any mod. Additionally, this provides a cleaner way of deploying and removing the patch as this is done whenever the user deploys or purges.
+When using this method, the patch functions will be added/removed upon every deploy/purge event. Additionally, This will create a new "Vortex Harmony Mod" which will contain a patched copy of the original game assembly, alongside any other assemblies which are required by the patch inside Vortex's staging folder. This ensures that the user has full control of the patch's status as he is able to enable/disable this as he does with any mod.
 
 <img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583420214-608758356.png" height="60%" width="60%">
