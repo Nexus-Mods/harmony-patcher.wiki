@@ -5,7 +5,7 @@ Vortex extensions can import/require the “harmony-patcher” module as you do 
 
 * “addLoadOrderPage” Which as the name suggests, will add a "Load Order" for the user to organize his mods
 
-* “raiseConsentNotification” a pre-defined, optional notification which can be used to inform users that their game needs to be patched, and give them a chance to cancel the patching mechanism. (Cannot be used with the "harmonypatchmod" modtype, more on that below)
+* “raiseConsentDialog” a pre-defined, dialog which can be used to inform users that their game needs to be patched, and give them a chance to cancel the patching mechanism. (Should not be used with the "harmonypatchmod" modtype, more on that below)
 
 The image below shows how to add the runPatcher function to your game extension. Please note we’re also defining a set of constants which we expect to use with the patcher, in this case we’re modding the “Untitled Goose Game”.
 
@@ -54,12 +54,27 @@ The function expects up to 7 arguments:
 * The path to the game's default gameart/logo.
 * (optional) The preSort functor allows game extensions to intervene right before the load order table applies its sort functionality and displays the mods to the user. It can be used to add/modify/remove mod display entries from the table, this is helpful if for example a certain mod entry must always be locked to a certain table position due to a game specific reason.
 * (optional) The filter functor allows the game extension to filter out unwanted mod entries entirely - for example we do not want to include mod entries of a certain mod type (harmonypatchermod mod type is ignored by default)
-* (optional) The callback functor is called whenever a change has been made to the load order itself - it allows game extensions to react to the change immediately. This is useful when the game extension needs to run game specific logic such as writing the new load order to a file. Please note: Currently the load_order.txt file (used by the Vortex mod loader) will be written to automatically upon any load order change - there's is no need to do this yourself.
+* (optional) The callback functor is called whenever a change has been made to the load order itself - it allows game extensions to react to the change immediately. This is useful when the game extension needs to run game specific logic such as writing the new load order to a file. Please note: Currently the load_order.txt file (used by the Vortex mod loader) will be written to automatically upon any load order change - there is no need to do this yourself.
 
 <img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583417372-511528472.png" height="60%" width="60%">
 
-### raiseConsentNotification(...)
-<img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583412813-1514861286.png" height="30%" width="30%">
+The "Load order" tab will appear in the navigation panel alongside "Mods" as seen in the screenshot above. Clicking the tab will open the page.
+
+### raiseConsentDialog(...)
+<img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583754321-1974382526.png" height="30%" width="30%">
+
+This function can be used to inform the user that his game assemblies require patching and ask him to give consent prior to allowing the patcher to execute. It expects two arguments:
+* The extension context object which should be passed from the game extension.
+* The Nexus Mods game id/domain name.
+* (Optional) default text for the dialog is provided by default - but if needed, the extension writer is able to provide custom text instead.
+
+The usage example below will ensure that the consent dialog appears before we even create the modding directory. Responding negatively to the consent dialog will not allow the user to proceed, and will deactivate the game extension.
+
+<img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583751362-610778614.png" height="60%" width="60%">
+
+<img src="https://staticdelivery.nexusmods.com/mods/2295/images/63/63-1583753817-1507423310.png" height="60%" width="60%">
+
+The reversal text depends on patch method.
 
 ### Automated patch application and removal using the harmonypatchermod Mod Type (Vortex 1.2.0 and above)
 The purpose of the harmonypatchermod mod type is to simplify the application and removal of Vortex's patch functions to/from game assemblies. Instead of calling the runPatcher function manually in different locations throughout the extension, the game extension writer is able to define his interest in doing all patching activities automatically, when calling the game registration method as seen in the below snippet.
